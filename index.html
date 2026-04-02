@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roz Store | Digital Software & Automation Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            scroll-behavior: smooth; 
+            background-color: #050505;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .text-gradient { background: linear-gradient(90deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .product-card { transition: all 0.4s ease; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .product-card:hover { transform: translateY(-10px); border-color: #3b82f6; }
+        
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .btn-buy { background: linear-gradient(90deg, #2563eb, #7c3aed); transition: all 0.3s ease; border: none; cursor: pointer; }
+        .btn-buy:hover { transform: scale(1.02); filter: brightness(1.1); box-shadow: 0 10px 30px -10px #2563eb; }
+
+        .feature-tag { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); padding: 4px 12px; border-radius: 8px; font-size: 0.75rem; color: #60a5fa; font-weight: bold; }
+        
+        /* Custom Notification Style */
+        #checkout-notice {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            display: none;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp { from { transform: translateY(100px); } to { transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- Checkout Notification UI -->
+    <div id="checkout-notice" class="glass border-blue-500/50 text-white font-medium">
+        <i class="fa-solid fa-circle-info text-blue-400 mr-2"></i>
+        Secure checkout will be available soon via Lemon Squeezy.
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass top-0 px-6 py-4 border-b border-white/5">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-2xl font-black text-gradient cursor-pointer" onclick="showPage('home-page')">ROZ STORE</div>
+            <div class="flex space-x-4 md:space-x-6 text-[10px] md:text-xs font-bold uppercase tracking-widest">
+                <button onclick="showPage('home-page')" class="hover:text-blue-400 transition outline-none">Shop</button>
+                <button onclick="showPage('terms-page')" class="hover:text-blue-400 transition outline-none">Terms</button>
+                <button onclick="showPage('privacy-page')" class="hover:text-blue-400 transition outline-none">Privacy</button>
+                <button onclick="showPage('refund-page')" class="hover:text-blue-400 transition outline-none">Refund</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page (Shop Grid) -->
+    <main id="home-page" class="page active pt-32 pb-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <span class="text-blue-500 font-bold tracking-[0.3em] uppercase text-xs">Premium Software Distribution</span>
+                <h1 class="text-5xl md:text-7xl font-black mb-4">The Next Gen <span class="text-gradient">Bots</span></h1>
+                <p class="text-gray-400 text-lg">Professional tools designed to automate and scale your Discord communities.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Main Product Card -->
+                <div class="product-card glass p-6 rounded-[2rem] flex flex-col" onclick="showPage('product-page')">
+                    <div class="h-48 bg-gradient-to-br from-blue-600/20 to-purple-600/20 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-robot text-6xl text-blue-500 z-10"></i>
+                        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h2 class="text-2xl font-bold">Roz Ultimate</h2>
+                        <span class="text-blue-500 font-bold">$20.00</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-6 flex-grow">All-in-one management bot for professional gaming and FiveM servers.</p>
+                    <button class="w-full py-4 rounded-xl btn-buy font-black uppercase tracking-widest text-sm">View Product</button>
+                </div>
+
+                <!-- Coming Soon Placeholder -->
+                <div class="glass p-6 rounded-[2rem] opacity-40 border-dashed border-white/10 flex flex-col items-center justify-center text-center">
+                    <i class="fa-solid fa-plus-circle text-4xl mb-4 text-gray-700"></i>
+                    <h3 class="font-bold text-gray-500">More Coming Soon</h3>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Detailed Product Page -->
+    <main id="product-page" class="page pt-32 pb-20">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <!-- Breadcrumbs -->
+            <button onclick="showPage('home-page')" class="flex items-center gap-2 text-gray-500 hover:text-white mb-8 transition font-bold text-sm uppercase tracking-widest outline-none">
+                <i class="fa-solid fa-arrow-left"></i> Back to Shop
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Left: Visuals -->
+                <div class="space-y-6">
+                    <div class="aspect-video glass rounded-[3rem] flex items-center justify-center border-blue-500/20 border">
+                         <i class="fa-solid fa-shield-halved text-8xl text-blue-500 drop-shadow-[0_0_30px_rgba(59,130,246,0.5)]"></i>
+                    </div>
+                    
+                    <div class="glass p-8 rounded-[2rem] space-y-6">
+                        <h3 class="text-xl font-bold border-b border-white/5 pb-4">Instant Fulfillment</h3>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-bolt text-green-500"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm">Automated Delivery System</p>
+                                <p class="text-xs text-gray-500">Your software license and documentation are delivered instantly via our automated system upon successful checkout.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-headset text-blue-500"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm">Professional Technical Support</p>
+                                <p class="text-xs text-gray-500">Dedicated support engineering team available for configuration and deployment assistance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Content & Purchase -->
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex gap-2 mb-4">
+                            <span class="feature-tag">Software</span>
+                            <span class="feature-tag">Discord Bot</span>
+                            <span class="feature-tag">Lifetime</span>
+                        </div>
+                        <h1 class="text-5xl font-black mb-2">Roz Ultimate Bot</h1>
+                        <p class="text-blue-500 text-3xl font-black mb-6">$20.00 <span class="text-gray-600 text-sm font-normal">USD / One-time</span></p>
+                        <p class="text-gray-400 leading-relaxed">
+                            A high-performance Discord bot tailored for community management, staff tracking, and server security. Perfect for FiveM, Roleplay, and large-scale Discord communities.
+                        </p>
+                    </div>
+
+                    <!-- All Features List -->
+                    <div class="glass p-8 rounded-[2.5rem]">
+                        <h3 class="text-lg font-bold mb-6">Full Feature List:</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-blue-500"></i>
+                                <span>Smart Temp-Warning System</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-blue-500"></i>
+                                <span>Advanced Recruitment System</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-blue-500"></i>
+                                <span>Staff Duty Tracking (In/Out)</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-blue-500"></i>
+                                <span>Automated Activity Logging</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-blue-500"></i>
+                                <span>Interactive Embed Creator</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-blue-500"></i>
+                                <span>User Summoning System</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-blue-500"></i>
+                                <span>Custom Slash Commands</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-300">
+                                <i class="fa-solid fa-check-circle text-blue-500"></i>
+                                <span>Role Management Tools</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- How It Works Section -->
+                        <div class="glass p-6 rounded-2xl text-sm text-gray-400 border-white/5">
+                            <h3 class="text-white font-bold mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-play text-blue-500"></i> How It Works
+                            </h3>
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li>Complete your secure checkout</li>
+                                <li>Receive instant access via our automated system</li>
+                                <li>Add the bot to your Discord server</li>
+                                <li>Start using all premium features immediately</li>
+                            </ol>
+                        </div>
+
+                        <!-- Buy Button -->
+                        <button onclick="fakeCheckout()" class="btn-buy block w-full py-6 rounded-3xl text-center font-black text-xl shadow-2xl tracking-widest uppercase outline-none">
+                            Buy Now - Instant Access
+                        </button>
+                        <p class="text-center text-[10px] text-gray-500 uppercase tracking-widest">
+                            <i class="fa-solid fa-lock mr-2 text-blue-500"></i> Secure checkout powered by Lemon Squeezy
+                        </p>
+                    </div>
+                    
+                    <!-- Payment Icons -->
+                    <div class="flex justify-center items-center gap-6 opacity-30 grayscale filter invert brightness-200 py-2">
+                        <i class="fa-brands fa-cc-visa text-3xl"></i>
+                        <i class="fa-brands fa-cc-mastercard text-3xl"></i>
+                        <i class="fa-brands fa-cc-apple-pay text-3xl"></i>
+                        <i class="fa-brands fa-cc-paypal text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Terms Page -->
+    <main id="terms-page" class="page pt-32 pb-20">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h1 class="text-4xl font-black mb-4 text-gradient uppercase">Terms of Service</h1>
+            <p class="text-gray-500 mb-10 text-sm font-bold uppercase tracking-widest">Effective Date: May 12, 2025</p>
+            
+            <div class="glass p-10 rounded-[3rem] space-y-10 text-gray-400 leading-relaxed text-sm md:text-base">
+                <section>
+                    <h3 class="text-white font-black text-xl mb-4">1. Acceptance of Terms</h3>
+                    <p>By purchasing and using our Discord Bot, you agree to these Terms of Service. If you do not agree, do not use the service.</p>
+                </section>
+                <section>
+                    <h3 class="text-white font-black text-xl mb-4">2. Subscriptions & Payment</h3>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>Payment must be made in full before service delivery.</li>
+                        <li>Subscriptions can be one-time or recurring based on the plan.</li>
+                        <li>We are not responsible for any payment processor errors.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3 class="text-white font-black text-xl mb-4">3. Fair Use</h3>
+                    <p>Users may not exploit, reverse-engineer, or use the bot for illegal activities. Access may be revoked for violations.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Privacy Page -->
+    <main id="privacy-page" class="page pt-32 pb-20">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h1 class="text-4xl font-black mb-4 text-gradient uppercase">Privacy Policy</h1>
+            <p class="text-gray-500 mb-10 text-sm font-bold uppercase tracking-widest">Data Protection</p>
+            <div class="glass p-10 rounded-[3rem] space-y-10 text-gray-400">
+                <section>
+                    <h3 class="text-white font-black text-xl mb-4">Data Collection</h3>
+                    <p>We collect minimal data: Discord ID and Server ID for license validation and payment status.</p>
+                </section>
+                <div class="mt-8 p-6 bg-blue-500/5 rounded-2xl border border-blue-500/10">
+                    <p class="text-white font-bold mb-2">Support Contact:</p>
+                    <p>Email: aalwlydy37@gmail.com</p>
+                    <p>Discord: @y9r7</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Refund Policy Page -->
+    <main id="refund-page" class="page pt-32 pb-20">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h1 class="text-4xl font-black mb-4 text-gradient uppercase">Refund Policy</h1>
+            <p class="text-gray-500 mb-10 text-sm font-bold uppercase tracking-widest">Refund Policy</p>
+            <div class="glass p-10 rounded-[3rem] space-y-10 text-gray-400 leading-relaxed">
+                <section>
+                    <h3 class="text-white font-black text-xl mb-4">24-Hour Trial</h3>
+                    <p>We provide a 24-hour trial period. If not satisfied, you are eligible for a full refund. After this period, sales are final.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 text-center">
+        <div class="container mx-auto px-6">
+            <div class="text-2xl font-black text-gradient mb-4">ROZ STORE</div>
+            <div class="flex justify-center gap-4 md:gap-8 mb-10 text-[10px] md:text-xs font-bold uppercase tracking-widest text-gray-500">
+                <button onclick="showPage('home-page')" class="hover:text-white transition outline-none">Home</button>
+                <button onclick="showPage('terms-page')" class="hover:text-white transition outline-none">Terms</button>
+                <button onclick="showPage('privacy-page')" class="hover:text-white transition outline-none">Privacy</button>
+                <button onclick="showPage('refund-page')" class="hover:text-white transition outline-none">Refund</button>
+            </div>
+            <div class="text-[10px] text-gray-700 uppercase tracking-widest">
+                &copy; 2025 Roz Store Digital Distribution.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Use window load to ensure DOM is ready
+        window.addEventListener('load', function() {
+            console.log("Roz Store UI Initialized");
+        });
+
+        function showPage(pageId) {
+            try {
+                const pages = document.querySelectorAll('.page');
+                pages.forEach(page => page.classList.remove('active'));
+                
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } catch (err) {
+                console.error("Navigation error:", err);
+            }
+        }
+
+        function fakeCheckout() {
+            try {
+                const notice = document.getElementById('checkout-notice');
+                if (notice) {
+                    notice.style.display = 'block';
+                    setTimeout(() => {
+                        notice.style.display = 'none';
+                    }, 4000);
+                }
+            } catch (err) {
+                console.error("Checkout logic error:", err);
+            }
+        }
+    </script>
+</body>
+</html>
